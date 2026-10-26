@@ -6,6 +6,7 @@ from app.schemas.chat import CharacterInfo
 
 # persona JSONB 키 → 프롬프트 라벨. 모르는 키는 그대로 노출
 PERSONA_LABELS = {
+    "gender": "성별",
     "personality": "성격",
     "hobbies": "취미",
     "speechStyle": "말투",
