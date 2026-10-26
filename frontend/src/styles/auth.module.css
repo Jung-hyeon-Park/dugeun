@@ -4,26 +4,20 @@
   min-height: 100dvh;
   max-width: 430px;
   margin: 0 auto;
-  padding: 0 var(--space-5) 28px;
   display: flex;
   flex-direction: column;
 }
 
-.hero {
+/* ── 시작 화면 (두근 UI · 시작 / 로그인) ── */
+
+.startHero {
   flex-grow: 1;
-  padding: 48px 0 var(--space-6);
+  padding: 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-4);
-}
-
-.heroCompact {
-  padding: 40px 0 var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  gap: 14px;
 }
 
 .logo {
@@ -35,7 +29,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-xs);
 }
 
 .logoSmall {
@@ -43,14 +36,6 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-lg);
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
 }
 
 .serviceName {
@@ -61,23 +46,45 @@
   letter-spacing: -0.02em;
 }
 
-.title {
+.startTagline {
   margin: 0;
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--muted-foreground);
+  text-align: center;
 }
 
-.actions {
+/* 그림체 예시 3장 — 가운데 장만 아래로 내려 리듬감 */
+.styleGallery {
+  width: 100%;
+  margin-top: var(--space-5);
+  display: flex;
+  gap: 10px;
+}
+
+.styleCard {
+  flex: 1;
+  height: 220px;
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+  color: var(--foreground-secondary);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.styleCard:nth-child(2) {
+  margin-top: var(--space-6);
+}
+
+.socialButtons {
+  padding: 0 var(--space-5) 32px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .button {
@@ -91,39 +98,94 @@
 
 .kakao {
   composes: button;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  text-decoration: none;
   background: var(--kakao);
   color: var(--kakao-foreground);
-  box-shadow: none;
 }
-.kakao:hover:not(:disabled) {
+.kakao:hover {
   background: var(--kakao);
   filter: brightness(0.96);
 }
 
-.divider {
+.outlineButton {
+  composes: button;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 500;
+}
+.outlineButton:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.emailLink {
+  padding: var(--space-3);
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--foreground-secondary);
+}
+
+/* ── 이메일 로그인 · 가입 ── */
+
+.topBar {
+  height: 56px;
+  padding: 0 var(--space-2);
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+}
+
+.backButton {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+}
+.backButton:hover {
+  background: var(--muted);
+}
+
+.content {
+  flex-grow: 1;
+  padding: var(--space-2) var(--space-5) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0;
   font-size: 13px;
   line-height: 18px;
   color: var(--muted-foreground);
-}
-.divider::before,
-.divider::after {
-  content: '';
-  flex-grow: 1;
-  height: 1px;
-  background: var(--border);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
   margin: 0;
 }
 
@@ -206,12 +268,9 @@
 }
 
 .terms {
-  margin: var(--space-6) 0 0;
+  margin: auto 0 0;
   text-align: center;
   font-size: 11px;
   line-height: 16px;
   color: var(--muted-foreground);
-}
-.terms a {
-  color: var(--foreground-secondary);
 }

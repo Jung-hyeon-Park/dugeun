@@ -2,123 +2,77 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useEffect, useState } from 'react';
-import { HeartIcon, KakaoIcon } from '@/components/icons';
-import { api, tokenStore } from '@/lib/api';
+import { useEffect, useState } from 'react';
+import { HeartIcon, ImageIcon, KakaoSymbol } from '@/components/icons';
+import { API_URL, tokenStore } from '@/lib/api';
 import styles from '@/styles/auth.module.css';
+
+const ART_STYLES = ['실사', '애니메이션', '일러스트'];
+
+// 백엔드가 소셜 로그인 실패 시 /login?error=<사유> 로 돌려보낸다
+const LOGIN_ERRORS: Record<string, string> = {
+  kakao_cancelled: '카카오 로그인을 취소했어요.',
+  kakao_invalid: '로그인 요청이 만료됐어요. 다시 시도해 주세요.',
+  kakao_failed: '카카오 로그인 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
+  kakao_not_configured: '카카오 로그인이 아직 설정되지 않았어요.',
+};
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (tokenStore.get()) router.replace('/characters');
+    if (tokenStore.get()) return router.replace('/characters');
+    const reason = new URLSearchParams(window.location.search).get('error');
+    if (reason) setNotice(LOGIN_ERRORS[reason] ?? '로그인 중 문제가 생겼어요.');
   }, [router]);
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    setError('');
-    setNotice('');
-    setLoading(true);
-    try {
-      const res = await api<{ accessToken: string }>('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email, password }),
-      });
-      tokenStore.set(res.accessToken);
-      router.replace('/characters');
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  // 아직 백엔드가 없는 기능
-  const comingSoon = (feature: string) => () => {
-    setError('');
-    setNotice(`${feature}은 준비 중이에요. 지금은 이메일로 로그인해 주세요.`);
-  };
+  // Google, Apple 은 아직 백엔드가 없음
+  const comingSoon = (provider: string) => () =>
+    setNotice(`${provider} 로그인은 준비 중이에요. 지금은 이메일로 시작해 주세요.`);
 
   return (
     <main className={styles.page}>
-      <section className={styles.hero}>
+      <section className={styles.startHero}>
         <div className={styles.logo}>
-          <HeartIcon size={32} />
+          <HeartIcon size={30} />
         </div>
-        <div className={styles.brand}>
-          <h1 className={styles.serviceName}>두근</h1>
-          <p className={styles.tagline}>
-            나만을 기다리는 사람과
-            <br />
-            오늘의 이야기를 나눠보세요
-          </p>
-        </div>
-      </section>
-
-      <section className={styles.actions}>
-        <button type="button" className={styles.kakao} onClick={comingSoon('카카오 로그인')}>
-          <KakaoIcon />
-          카카오로 시작하기
-        </button>
-
-        <div className={styles.divider}>또는 이메일로 로그인</div>
-
-        <form className={styles.form} onSubmit={submit}>
-          <div className={styles.field}>
-            <label htmlFor="email" className={styles.label}>
-              이메일
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="name@example.com"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-          <div className={styles.field}>
-            <div className={styles.labelRow}>
-              <label htmlFor="password" className={styles.label}>
-                비밀번호
-              </label>
-              <button type="button" className={styles.textButton} onClick={comingSoon('비밀번호 찾기')}>
-                비밀번호를 잊으셨나요?
-              </button>
-            </div>
-            <input
-              id="password"
-              type="password"
-              placeholder="8자 이상 입력해 주세요"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          {notice && <p className={styles.notice}>{notice}</p>}
-          {error && (
-            <p className={styles.error} role="alert">
-              {error}
-            </p>
-          )}
-          <button type="submit" className={styles.submit} disabled={loading}>
-            {loading ? '로그인 중…' : '로그인'}
-          </button>
-        </form>
-
-        <p className={styles.switch}>
-          아직 계정이 없나요? <Link href="/signup">가입하기</Link>
+        <h1 className={styles.serviceName}>두근</h1>
+        <p className={styles.startTagline}>
+          나만의 캐릭터를 만들고
+          <br />
+          1:1로 대화해 보세요
         </p>
+        <div className={styles.styleGallery}>
+          {ART_STYLES.map((style) => (
+            <div key={style} className={styles.styleCard}>
+              <ImageIcon size={22} />
+              {style}
+            </div>
+          ))}
+        </div>
       </section>
 
-      <p className={styles.terms}>계속하면 이용약관 및 개인정보 처리방침에 동의하는 것으로 간주돼요.</p>
+      <section className={styles.socialButtons}>
+        {notice && (
+          <p className={styles.notice} role="status">
+            {notice}
+          </p>
+        )}
+        <a href={`${API_URL}/auth/kakao`} className={styles.kakao}>
+          <KakaoSymbol />
+          카카오로 시작하기
+        </a>
+        <button type="button" className={styles.outlineButton} onClick={comingSoon('Google')}>
+          Google로 시작하기
+        </button>
+        <button type="button" className={styles.outlineButton} onClick={comingSoon('Apple')}>
+          Apple로 시작하기
+        </button>
+        <Link href="/login/email" className={styles.emailLink}>
+          이메일로 시작하기
+        </Link>
+      </section>
     </main>
   );
 }

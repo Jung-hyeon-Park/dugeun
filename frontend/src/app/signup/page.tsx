@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
-import { HeartIcon } from '@/components/icons';
+import { ChevronLeftIcon } from '@/components/icons';
 import { api, tokenStore } from '@/lib/api';
 import styles from '@/styles/auth.module.css';
 
@@ -35,17 +35,18 @@ export default function SignupPage() {
 
   return (
     <main className={styles.page}>
-      <section className={styles.heroCompact}>
-        <div className={styles.logoSmall}>
-          <HeartIcon size={24} />
-        </div>
-        <div>
-          <h1 className={styles.title}>계정을 만들어요</h1>
-          <p className={styles.tagline}>가입하고 나만의 사람을 만나보세요</p>
-        </div>
-      </section>
+      <div className={styles.topBar}>
+        <Link href="/login/email" className={styles.backButton} aria-label="뒤로">
+          <ChevronLeftIcon />
+        </Link>
+      </div>
 
-      <section className={styles.actions}>
+      <div className={styles.content}>
+        <div className={styles.heading}>
+          <h1 className={styles.title}>계정을 만들어요</h1>
+          <p className={styles.tagline}>가입하고 나만의 캐릭터를 만나보세요</p>
+        </div>
+
         <form className={styles.form} onSubmit={submit}>
           <div className={styles.field}>
             <label htmlFor="email" className={styles.label}>
@@ -102,11 +103,11 @@ export default function SignupPage() {
         </form>
 
         <p className={styles.switch}>
-          이미 계정이 있나요? <Link href="/login">로그인</Link>
+          이미 계정이 있나요? <Link href="/login/email">로그인</Link>
         </p>
-      </section>
 
-      <p className={styles.terms}>가입하면 이용약관 및 개인정보 처리방침에 동의하는 것으로 간주돼요.</p>
+        <p className={styles.terms}>가입하면 이용약관 및 개인정보 처리방침에 동의하는 것으로 간주돼요.</p>
+      </div>
     </main>
   );
 }
