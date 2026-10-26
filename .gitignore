@@ -1,0 +1,25 @@
+# env
+.env
+.env.*
+!.env.example
+
+# node
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# os / ide
+.DS_Store
+.idea/workspace.xml
+.idea/shelf/
+
+# prisma generate 결과물
+backend/src/generated/
