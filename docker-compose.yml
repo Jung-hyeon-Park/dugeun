@@ -70,6 +70,10 @@ services:
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
       CHAT_RATE_LIMIT_PER_MIN: ${CHAT_RATE_LIMIT_PER_MIN}
       CORS_ORIGIN: http://localhost:3000
+      FRONTEND_URL: http://localhost:3000
+      KAKAO_REST_API_KEY: ${KAKAO_REST_API_KEY}
+      KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET}
+      KAKAO_REDIRECT_URI: ${KAKAO_REDIRECT_URI}
       PORT: 4000
     command: ["sh", "-c", "npx prisma generate && npx prisma migrate deploy && npm run start:dev"]
     ports:

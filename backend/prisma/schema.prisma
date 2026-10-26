@@ -15,18 +15,41 @@ datasource db {
 
 model User {
   id           String   @id @default(uuid()) @db.Uuid
-  email        String   @unique
-  passwordHash String   @map("password_hash")
+  // 소셜 로그인 사용자는 이메일·비밀번호가 없을 수 있음
+  email        String?  @unique
+  passwordHash String?  @map("password_hash")
   nickname     String
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  characters    Character[]
+  socialAccounts SocialAccount[]
+  characters     Character[]
   conversations Conversation[]
   memories      Memory[]
   payments      Payment[]
 
   @@map("users")
+}
+
+enum SocialProvider {
+  kakao
+  google
+  apple
+}
+
+model SocialAccount {
+  id             String         @id @default(uuid()) @db.Uuid
+  userId         String         @map("user_id") @db.Uuid
+  provider       SocialProvider
+  // 제공자 쪽 사용자 고유 ID (카카오: 회원번호)
+  providerUserId String         @map("provider_user_id")
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("social_accounts")
 }
 
 model Character {
