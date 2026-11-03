@@ -10,6 +10,8 @@ export interface ChatStreamRequest {
   userId: string;
   userNickname: string;
   character: { id: string; name: string; persona: unknown; greeting: string | null };
+  /** 친밀도 레벨 (1~10) — 말투 변화(존댓말 → 반말)의 기준 */
+  intimacyLevel: number;
   history: ChatTurn[];
   message: string;
 }
@@ -41,6 +43,7 @@ export class AiClientService {
         user_id: req.userId,
         user_nickname: req.userNickname,
         character: req.character,
+        intimacy_level: req.intimacyLevel,
         history: req.history,
         message: req.message,
       }),

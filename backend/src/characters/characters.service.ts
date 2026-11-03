@@ -54,6 +54,22 @@ export class CharactersService {
     await this.prisma.character.delete({ where: { id } });
   }
 
+  async listMemories(userId: string, characterId: string) {
+    await this.findAccessible(userId, characterId);
+    return this.prisma.memory.findMany({
+      where: { userId, characterId },
+      orderBy: [{ importance: 'desc' }, { createdAt: 'desc' }],
+      select: { id: true, content: true, importance: true, createdAt: true },
+    });
+  }
+
+  async deleteMemory(userId: string, characterId: string, memoryId: string) {
+    const { count } = await this.prisma.memory.deleteMany({
+      where: { id: memoryId, userId, characterId },
+    });
+    if (!count) throw new NotFoundException();
+  }
+
   private async findOwned(userId: string, id: string) {
     const character = await this.prisma.character.findUnique({ where: { id } });
     if (!character) throw new NotFoundException();
