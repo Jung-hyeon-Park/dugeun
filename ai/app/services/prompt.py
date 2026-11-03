@@ -16,6 +16,11 @@ PERSONA_LABELS = {
     "dislikes": "싫어하는 것",
     "age": "나이",
     "job": "직업",
+    "extra": "추가 설정",
+    "artStyle": "그림체",
+    "hair": "헤어스타일",
+    "vibe": "분위기",
+    "appearance": "외모",
 }
 
 KST = ZoneInfo("Asia/Seoul")
@@ -49,10 +54,11 @@ def build_system_prompt(character: CharacterInfo, user_nickname: str) -> str:
 - 상대가 위기에 처했거나 자해 위험이 보이면 캐릭터를 잠시 내려놓고 진심으로 걱정하며 전문 도움(예: 자살예방상담전화 109)을 권해."""
 
 
-def build_context_note(memories: list[str]) -> str:
-    """매 턴 바뀌는 맥락(현재 시각, 장기 기억) — 대화 끝에 system 메시지로 붙인다"""
+def build_context_note(memories: list[str], intimacy_level: int) -> str:
+    """매 턴 바뀌는 맥락(현재 시각, 친밀도, 장기 기억) — 대화 끝에 system 메시지로 붙인다"""
     now = datetime.now(KST).strftime("%Y-%m-%d (%a) %H:%M")
     note = f"현재 시각(KST): {now}"
+    note += f"\n친밀도: Lv.{intimacy_level}/10 (대화를 많이 나눌수록 올라감. 말투와 거리감을 이 정도에 맞춰)"
     if memories:
         note += "\n\n상대에 대해 이전 대화에서 알게 된 것:\n" + "\n".join(f"- {m}" for m in memories)
     return note

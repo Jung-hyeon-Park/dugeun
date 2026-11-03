@@ -23,7 +23,8 @@ def _sse(event: dict) -> str:
 async def chat_stream(req: ChatStreamRequest):
     memories = await memory.search(req.user_id, req.character.id, req.message)
     system_prompt = build_system_prompt(req.character, req.user_nickname)
-    messages = llm.to_api_messages(req.history, req.message, build_context_note(memories))
+    context_note = build_context_note(memories, req.intimacy_level)
+    messages = llm.to_api_messages(req.history, req.message, context_note)
 
     async def events():
         reply = ""
