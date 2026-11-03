@@ -71,9 +71,10 @@ services:
       CHAT_RATE_LIMIT_PER_MIN: ${CHAT_RATE_LIMIT_PER_MIN}
       CORS_ORIGIN: http://localhost:3000
       FRONTEND_URL: http://localhost:3000
+      # 소셜 로그인 Redirect URI 의 기준 주소 (<API_PUBLIC_URL>/auth/<provider>/callback)
+      API_PUBLIC_URL: http://localhost:4000
       KAKAO_REST_API_KEY: ${KAKAO_REST_API_KEY}
       KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET}
-      KAKAO_REDIRECT_URI: ${KAKAO_REDIRECT_URI}
       PORT: 4000
     command: ["sh", "-c", "npx prisma generate && npx prisma migrate deploy && npm run start:dev"]
     ports:

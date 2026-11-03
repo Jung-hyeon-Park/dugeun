@@ -1,12 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-
-export interface SocialProfile {
-  providerUserId: string;
-  nickname: string;
-  /** 제공자가 인증한 이메일만 담는다 */
-  verifiedEmail: string | null;
-}
+import { OAuthCallbackParams, OAuthProvider, SocialProfile } from './oauth-provider.js';
 
 interface KakaoUser {
   id: number;
@@ -21,28 +15,24 @@ interface KakaoUser {
 
 /** 카카오 로그인 REST API (https://developers.kakao.com/docs/latest/ko/kakaologin/rest-api) */
 @Injectable()
-export class KakaoService {
+export class KakaoProvider implements OAuthProvider {
+  readonly name = 'kakao' as const;
   private readonly clientId: string;
   private readonly clientSecret: string;
-  private readonly redirectUri: string;
 
   constructor(config: ConfigService) {
     this.clientId = config.get<string>('KAKAO_REST_API_KEY', '');
     this.clientSecret = config.get<string>('KAKAO_CLIENT_SECRET', '');
-    this.redirectUri = config.get<string>(
-      'KAKAO_REDIRECT_URI',
-      'http://localhost:4000/auth/kakao/callback',
-    );
   }
 
   get enabled() {
     return Boolean(this.clientId);
   }
 
-  authorizeUrl(state: string) {
+  authorizeUrl({ state, redirectUri }: { state: string; redirectUri: string }) {
     const params = new URLSearchParams({
       client_id: this.clientId,
-      redirect_uri: this.redirectUri,
+      redirect_uri: redirectUri,
       response_type: 'code',
       state,
     });
@@ -50,14 +40,14 @@ export class KakaoService {
   }
 
   /** 인가 코드 → 카카오 액세스 토큰 → 사용자 정보 */
-  async fetchProfile(code: string): Promise<SocialProfile> {
+  async fetchProfile({ code }: OAuthCallbackParams, redirectUri: string): Promise<SocialProfile> {
     const tokenRes = await fetch('https://kauth.kakao.com/oauth/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' },
       body: new URLSearchParams({
         grant_type: 'authorization_code',
         client_id: this.clientId,
-        redirect_uri: this.redirectUri,
+        redirect_uri: redirectUri,
         code,
         ...(this.clientSecret ? { client_secret: this.clientSecret } : {}),
       }),

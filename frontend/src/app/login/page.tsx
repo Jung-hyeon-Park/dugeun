@@ -4,17 +4,17 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { HeartIcon, ImageIcon, KakaoSymbol } from '@/components/icons';
-import { API_URL, tokenStore } from '@/lib/api';
+import { tokenStore } from '@/lib/api';
+import { SOCIAL_LOGINS, SocialProvider, socialLoginError, socialLoginUrl } from '@/lib/social';
 import styles from '@/styles/auth.module.css';
 
 const ART_STYLES = ['실사', '애니메이션', '일러스트'];
 
-// 백엔드가 소셜 로그인 실패 시 /login?error=<사유> 로 돌려보낸다
-const LOGIN_ERRORS: Record<string, string> = {
-  kakao_cancelled: '카카오 로그인을 취소했어요.',
-  kakao_invalid: '로그인 요청이 만료됐어요. 다시 시도해 주세요.',
-  kakao_failed: '카카오 로그인 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
-  kakao_not_configured: '카카오 로그인이 아직 설정되지 않았어요.',
+// 제공자별 버튼 모양 — 브랜드 가이드가 있는 제공자는 전용 스타일과 심볼을 쓴다
+const BUTTON_STYLE: Record<SocialProvider, { className: string; icon?: React.ReactNode }> = {
+  kakao: { className: styles.kakao, icon: <KakaoSymbol /> },
+  google: { className: styles.outlineButton },
+  apple: { className: styles.outlineButton },
 };
 
 export default function LoginPage() {
@@ -23,13 +23,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (tokenStore.get()) return router.replace('/characters');
-    const reason = new URLSearchParams(window.location.search).get('error');
-    if (reason) setNotice(LOGIN_ERRORS[reason] ?? '로그인 중 문제가 생겼어요.');
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get('error');
+    if (reason) setNotice(socialLoginError(reason, params.get('provider')));
   }, [router]);
-
-  // Google, Apple 은 아직 백엔드가 없음
-  const comingSoon = (provider: string) => () =>
-    setNotice(`${provider} 로그인은 준비 중이에요. 지금은 이메일로 시작해 주세요.`);
 
   return (
     <main className={styles.page}>
@@ -59,16 +56,12 @@ export default function LoginPage() {
             {notice}
           </p>
         )}
-        <a href={`${API_URL}/auth/kakao`} className={styles.kakao}>
-          <KakaoSymbol />
-          카카오로 시작하기
-        </a>
-        <button type="button" className={styles.outlineButton} onClick={comingSoon('Google')}>
-          Google로 시작하기
-        </button>
-        <button type="button" className={styles.outlineButton} onClick={comingSoon('Apple')}>
-          Apple로 시작하기
-        </button>
+        {SOCIAL_LOGINS.map(({ provider, buttonText }) => (
+          <a key={provider} href={socialLoginUrl(provider)} className={BUTTON_STYLE[provider].className}>
+            {BUTTON_STYLE[provider].icon}
+            {buttonText}
+          </a>
+        ))}
         <Link href="/login/email" className={styles.emailLink}>
           이메일로 시작하기
         </Link>

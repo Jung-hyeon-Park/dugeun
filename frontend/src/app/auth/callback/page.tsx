@@ -16,7 +16,7 @@ export default function AuthCallbackPage() {
     exchanged.current = true;
 
     const code = new URLSearchParams(window.location.search).get('code');
-    if (!code) return router.replace('/login?error=kakao_invalid');
+    if (!code) return router.replace('/login?error=invalid');
 
     api<{ accessToken: string }>('/auth/exchange', {
       method: 'POST',
@@ -26,7 +26,7 @@ export default function AuthCallbackPage() {
         tokenStore.set(res.accessToken);
         router.replace('/characters');
       })
-      .catch(() => router.replace('/login?error=kakao_invalid'));
+      .catch(() => router.replace('/login?error=invalid'));
   }, [router]);
 
   return (

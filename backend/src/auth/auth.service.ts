@@ -10,7 +10,7 @@ import { SocialProvider } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RedisService } from '../redis/redis.service.js';
 import { LoginDto, RegisterDto } from './auth.dto.js';
-import { SocialProfile } from './kakao.service.js';
+import { SocialProfile } from './social/oauth-provider.js';
 
 const OAUTH_STATE_TTL_SEC = 600;
 const LOGIN_CODE_TTL_SEC = 60;

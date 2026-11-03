@@ -27,6 +27,11 @@ docker compose exec backend npx prisma migrate dev --name <이름>   # 스키마
 - TypeScript 는 6.x 유지 — TS 7.0 은 Nest CLI 가 쓰는 컴파일러 API 가 없어서 빌드가 깨진다.
 - DB 스키마의 주인은 backend(Prisma)다. 테이블/컬럼은 `@@map`/`@map` 으로 snake_case 매핑 (ai 서비스가 같은 테이블을 SQL 로 직접 조회).
 
+### 소셜 로그인 (backend `src/auth/social/`, frontend `src/lib/social.ts`)
+- 흐름: `GET /auth/:provider` → 제공자 동의 화면 → `GET|POST /auth/:provider/callback` → 프론트 `/auth/callback?code=<일회용 코드>` → `POST /auth/exchange` 로 JWT 교환. 실패 시 `/login?error=<사유>&provider=<이름>`.
+- 제공자 추가(Google, Apple 등): `OAuthProvider` 를 구현한 클래스를 만들고 `auth.module.ts` 의 `SOCIAL_PROVIDER_CLASSES` 에 추가, 프론트는 `SOCIAL_LOGINS` 와 로그인 화면의 `BUTTON_STYLE` 에 추가. 컨트롤러·DB 는 건드리지 않는다 (`SocialProvider` enum 에 없는 제공자만 마이그레이션 필요).
+- Redirect URI 는 `<API_PUBLIC_URL>/auth/<provider>/callback` 으로 고정. 기존 회원 자동 연결은 제공자가 **인증한** 이메일일 때만.
+
 ### ai (FastAPI, Python 3.15)
 - Claude 호출은 공식 `anthropic` SDK 만 사용. 기본 모델 `claude-opus-5-5`, 채팅은 스트리밍 + `effort: low`, 거절 대비 `fallbacks="default"`.
 - 매 턴 바뀌는 값(시각, 기억)은 시스템 프롬프트가 아니라 대화 끝 `system` 메시지로 넣는다 — 시스템 프롬프트 캐시 유지.
