@@ -148,3 +148,15 @@ model Payment {
   @@index([userId, createdAt])
   @@map("payments")
 }
+
+// 회원 탈퇴 사유 — 탈퇴 후에도 서비스 개선용으로 남기므로 users 와 연결하지 않음 (개인 식별 정보 없음)
+model UserWithdrawal {
+  id        String   @id @default(uuid()) @db.Uuid
+  reason    String?
+  // 가입 후 탈퇴까지 걸린 일수
+  daysUsed  Int      @map("days_used")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("user_withdrawals")
+}

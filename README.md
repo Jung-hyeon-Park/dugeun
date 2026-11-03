@@ -66,7 +66,7 @@ docker compose up -d --build
 
 ## DB
 
-스키마: `backend/prisma/schema.prisma` — `users`, `characters`(persona JSONB), `conversations`, `messages`, `memories`(vector(1024) + HNSW 인덱스), `payments`
+스키마: `backend/prisma/schema.prisma` — `users`, `characters`(persona JSONB), `conversations`, `messages`, `memories`(vector(1024) + HNSW 인덱스), `payments`, `user_withdrawals`(탈퇴 사유 — 개인 식별 정보 없이 보관)
 
 ```bash
 # 스키마 수정 후 마이그레이션 생성
