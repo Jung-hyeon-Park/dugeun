@@ -39,7 +39,9 @@ docker compose exec backend npx prisma migrate dev --name <이름>   # 스키마
 - `memories.embedding` 은 `vector(1024)` (voyage-3.5). 임베딩 모델을 바꾸면 마이그레이션도 함께.
 
 ### frontend (Next.js 16, TypeScript 7)
-- 백엔드 호출은 `src/lib/api.ts` 를 거친다. 채팅은 POST + SSE 를 `streamChat` 으로 파싱.
+- 백엔드 호출은 `src/lib/api.ts` 를 거친다. 채팅은 POST + SSE 를 `streamChat`(답장 다시 받기는 `streamRetry`)으로 파싱.
+- 로그인이 필요한 화면은 `useRequireAuth()`(`src/lib/session.ts`)로 토큰 확인·401 처리. 탭 화면은 `AppShell`(모바일 하단 탭 / 데스크톱 사이드바).
+- CSS Modules `composes` 는 한 단계만 이어진다 (Turbopack). 이미 `composes` 한 클래스를 다시 `composes` 하지 말고, 공통 속성은 묶음 선택자로 쓴다.
 
 ## 주의
 
