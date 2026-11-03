@@ -7,7 +7,7 @@ import { tokenStore } from '@/lib/api';
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
-    router.replace(tokenStore.get() ? '/characters' : '/login');
+    router.replace(tokenStore.get() ? '/chats' : '/login');
   }, [router]);
   return null;
 }

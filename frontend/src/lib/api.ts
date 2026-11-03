@@ -8,14 +8,32 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
+/** 캐릭터 설정 (JSONB). 캐릭터 만들기 화면에서 채우는 키 */
+export interface Persona {
+  gender?: string;
+  /** 숫자(세) — 예전 캐릭터는 '20대 초반' 같은 문자열 */
+  age?: number | string;
+  relationship?: string;
+  job?: string;
+  personality?: string[];
+  hobbies?: string[];
+  extra?: string;
+  hair?: string;
+  vibe?: string;
+  appearance?: string;
+  speechStyle?: string;
+  [key: string]: unknown;
+}
+
 export interface Character {
   id: string;
   ownerId: string;
   name: string;
-  persona: Record<string, unknown>;
+  persona: Persona;
   greeting: string | null;
   avatarUrl: string | null;
   isPublic: boolean;
+  createdAt: string;
 }
 
 export interface Message {
@@ -25,9 +43,40 @@ export interface Message {
   createdAt: string;
 }
 
+/** 친밀도 — 내가 보낸 메시지 수로 정해짐 (Lv.1 ~ Lv.10) */
+export interface Intimacy {
+  level: number;
+  /** 다음 레벨까지 진행률 0~1 */
+  progress: number;
+}
+
 export interface Conversation {
   id: string;
+  characterId: string;
+  updatedAt: string;
   character: Character;
+  intimacy: Intimacy;
+}
+
+/** 대화 목록 항목 — 마지막 메시지 1개 포함 */
+export type ConversationSummary = Conversation & { messages: Message[] };
+
+export interface Memory {
+  id: string;
+  content: string;
+  importance: number;
+  createdAt: string;
+}
+
+export type LoginMethod = 'kakao' | 'google' | 'apple' | 'email';
+
+export interface Me {
+  id: string;
+  email: string | null;
+  nickname: string;
+  createdAt: string;
+  providers: LoginMethod[];
+  characterCount: number;
 }
 
 export class ApiError extends Error {
@@ -62,20 +111,39 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 export type ChatEvent =
   | { type: 'user_message'; message: Message }
   | { type: 'delta'; text: string }
-  | { type: 'done'; message: Message }
+  | { type: 'done'; message: Message; intimacy: Intimacy }
   | { type: 'error'; message: string };
 
-/** POST + SSE 응답을 읽는다 (EventSource 는 POST/헤더를 못 써서 fetch 로 직접 파싱) */
-export async function streamChat(
+/** 메시지를 보내고 캐릭터의 답장을 스트리밍으로 받는다 */
+export function streamChat(
   conversationId: string,
   content: string,
   onEvent: (event: ChatEvent) => void,
   signal?: AbortSignal,
 ) {
-  const res = await fetch(`${API_URL}/conversations/${conversationId}/messages`, {
+  return streamEvents(`/conversations/${conversationId}/messages`, { content }, onEvent, signal);
+}
+
+/** 답장 다시 받기 — 마지막 내 메시지에 답장이 없을 때 */
+export function streamRetry(
+  conversationId: string,
+  onEvent: (event: ChatEvent) => void,
+  signal?: AbortSignal,
+) {
+  return streamEvents(`/conversations/${conversationId}/reply`, undefined, onEvent, signal);
+}
+
+/** POST + SSE 응답을 읽는다 (EventSource 는 POST/헤더를 못 써서 fetch 로 직접 파싱) */
+async function streamEvents(
+  path: string,
+  body: object | undefined,
+  onEvent: (event: ChatEvent) => void,
+  signal?: AbortSignal,
+) {
+  const res = await fetch(`${API_URL}${path}`, {
     method: 'POST',
     headers: headers(),
-    body: JSON.stringify({ content }),
+    body: body ? JSON.stringify(body) : undefined,
     signal,
   });
   if (!res.ok || !res.body) await raise(res);

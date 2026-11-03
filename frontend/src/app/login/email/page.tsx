@@ -16,7 +16,7 @@ export default function EmailLoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (tokenStore.get()) router.replace('/characters');
+    if (tokenStore.get()) router.replace('/chats');
   }, [router]);
 
   async function submit(e: FormEvent) {
@@ -30,7 +30,7 @@ export default function EmailLoginPage() {
         body: JSON.stringify({ email, password }),
       });
       tokenStore.set(res.accessToken);
-      router.replace('/characters');
+      router.replace('/chats');
     } catch (err) {
       setError((err as Error).message);
     } finally {

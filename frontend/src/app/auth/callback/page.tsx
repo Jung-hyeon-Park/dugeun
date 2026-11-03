@@ -24,7 +24,7 @@ export default function AuthCallbackPage() {
     })
       .then((res) => {
         tokenStore.set(res.accessToken);
-        router.replace('/characters');
+        router.replace('/chats');
       })
       .catch(() => router.replace('/login?error=invalid'));
   }, [router]);

@@ -22,7 +22,7 @@ export default function LoginPage() {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
-    if (tokenStore.get()) return router.replace('/characters');
+    if (tokenStore.get()) return router.replace('/chats');
     const params = new URLSearchParams(window.location.search);
     const reason = params.get('error');
     if (reason) setNotice(socialLoginError(reason, params.get('provider')));

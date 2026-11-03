@@ -75,3 +75,131 @@ export function ImageIcon(props: IconProps) {
     </Stroke>
   );
 }
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="m9 18 6-6-6-6" />
+    </Stroke>
+  );
+}
+
+export function MessageIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </Stroke>
+  );
+}
+
+export function PlusCircleIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v8M8 12h8" />
+    </Stroke>
+  );
+}
+
+export function UserIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+    </Stroke>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </Stroke>
+  );
+}
+
+export function MoreVerticalIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="5" r="1" />
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="12" cy="19" r="1" />
+    </Stroke>
+  );
+}
+
+export function XIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M18 6 6 18M6 6l12 12" />
+    </Stroke>
+  );
+}
+
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Stroke>
+  );
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+    </Stroke>
+  );
+}
+
+export function XCircleIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15 9-6 6M9 9l6 6" />
+    </Stroke>
+  );
+}
+
+export function AlertCircleIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v5M12 16h.01" />
+    </Stroke>
+  );
+}
+
+export function RotateIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+      <path d="M21 3v5h-5" />
+    </Stroke>
+  );
+}
+
+export function WifiOffIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.6M12 20h.01" />
+    </Stroke>
+  );
+}
+
+export function SparkleIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z" />
+    </Stroke>
+  );
+}
+
+export function PencilIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </Stroke>
+  );
+}

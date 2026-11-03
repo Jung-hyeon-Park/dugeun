@@ -25,7 +25,7 @@ export default function SignupPage() {
         body: JSON.stringify({ email, password, nickname }),
       });
       tokenStore.set(res.accessToken);
-      router.replace('/characters');
+      router.replace('/chats');
     } catch (err) {
       setError((err as Error).message);
     } finally {
