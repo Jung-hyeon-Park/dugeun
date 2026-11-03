@@ -233,3 +233,135 @@
   color: var(--destructive);
   text-align: center;
 }
+
+/* ── 디자인 개편: 세그먼트 탭, 입력, 개수 표시, 결과 카드 ── */
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.count {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+}
+.optional {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+}
+.hintError {
+  composes: hint;
+  color: var(--destructive);
+}
+
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--muted);
+}
+.segment {
+  flex: 1;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--foreground-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+.segment:hover:not(:disabled) {
+  background: transparent;
+  color: var(--foreground);
+}
+.segment[aria-checked='true'],
+.segment[aria-checked='true']:hover:not(:disabled) {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+}
+
+.ageRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--foreground-secondary);
+}
+.ageInput {
+  width: 96px;
+}
+
+.chipAdd {
+  composes: chip;
+  border-style: dashed;
+  color: var(--foreground-secondary);
+  box-shadow: none;
+}
+.customRow {
+  display: flex;
+  gap: var(--space-2);
+}
+.customRow input {
+  flex: 1;
+  min-width: 0;
+}
+.customAdd {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.customAdd:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.avatarHero {
+  height: 240px;
+  border-radius: var(--radius-lg);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  font-weight: 700;
+}
+
+.resultCard {
+  padding: 14px var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.resultName {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.resultMeta {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.quote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--foreground-secondary);
+}
